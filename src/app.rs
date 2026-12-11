@@ -164,6 +164,8 @@ pub struct App {
     show_errors: bool,
     search: SearchState,
     screenshot: Option<PathBuf>,
+    /// The zoom factor last set on the window (0 = not set yet).
+    zoom_seen: f32,
     frames: u32,
     ready_frames: u32,
     shot_sent: bool,
@@ -292,6 +294,7 @@ impl App {
             show_errors: false,
             search: SearchState { min_mb: "0".into(), ..Default::default() },
             screenshot: launch.screenshot,
+            zoom_seen: 0.0,
             frames: 0,
             ready_frames: 0,
             shot_sent: false,
@@ -1132,6 +1135,26 @@ impl App {
         ctx.request_repaint();
     }
 
+    /// Keeps the window's zoom in step with the "Text size" setting. If something else changes the
+    /// zoom (egui's own Ctrl and + / - keys), the setting follows it so it is remembered.
+    fn sync_zoom(&mut self, ctx: &Context) {
+        let want = (self.st.ui_scale.clamp(50, 300) as f32) / 100.0;
+        let cur = ctx.zoom_factor();
+        if self.zoom_seen > 0.0 && (cur - self.zoom_seen).abs() > 0.004 {
+            self.st.ui_scale = (cur * 100.0).round() as u32;
+            self.st.save();
+            self.zoom_seen = cur;
+            if let Some(o) = self.options.as_mut() {
+                o.ui_scale = self.st.ui_scale;
+            }
+            return;
+        }
+        if (cur - want).abs() > 0.004 {
+            ctx.set_zoom_factor(want);
+        }
+        self.zoom_seen = want;
+    }
+
     fn update_title(&mut self, ctx: &Context) {
         let mode = match self.st.mode {
             Mode::Size => "Size",
@@ -1884,6 +1907,7 @@ impl App {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
+        self.sync_zoom(ctx);
         self.poll_scan(ctx);
         self.handle_keys(ctx);
         if self.rows_dirty {

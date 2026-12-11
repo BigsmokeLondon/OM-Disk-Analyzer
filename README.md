@@ -31,11 +31,11 @@ Apple Silicon and Intel. All versions are on the [Releases page](https://github.
 ## What is in each download
 | File | Use it for |
 |---|---|
-| `OM Disk Analyzer 2.0.1 Setup.exe` | Installer: Start menu entry (desktop shortcut optional), uninstall from the Start menu or Settings > Apps. Replaces an installed 1.2. |
-| `OM Disk Analyzer 2.0.1 Portable.zip` | Unzip anywhere; settings and history stay in its `Data` folder. |
-| `OM Disk Analyzer 2.0.1 - source code.zip` | Source code, logos and documents. |
-| `OM Disk Analyzer 2.0.1 macOS Apple Silicon.dmg` | Mac with an M1 or later chip: open, drag to Applications. |
-| `OM Disk Analyzer 2.0.1 macOS Intel.dmg` | Mac with an Intel chip. |
+| `OM Disk Analyzer 2.0.2 Setup.exe` | Installer: Start menu entry (desktop shortcut optional), uninstall from the Start menu or Settings > Apps. Replaces an installed 1.2. |
+| `OM Disk Analyzer 2.0.2 Portable.zip` | Unzip anywhere; settings and history stay in its `Data` folder. |
+| `OM Disk Analyzer 2.0.2 - source code.zip` | Source code, logos and documents. |
+| `OM Disk Analyzer 2.0.2 macOS Apple Silicon.dmg` | Mac with an M1 or later chip: open, drag to Applications. |
+| `OM Disk Analyzer 2.0.2 macOS Intel.dmg` | Mac with an Intel chip. |
 | `OM Disk Analyzer 1.2 ...` | The earlier Python version (source in `python-version/`). |
 
 Windows may warn about an unknown publisher until the files are signed: click
@@ -63,7 +63,7 @@ Downloads are on the repository's [**Releases** page](https://github.com/Bigsmok
     .\tools\package.ps1 -Pfx cert.pfx     # ...signed
     bash tools/build_mac.sh               # on a Mac: .app and .dmg for this chip
 
-    # Publish: .\tools\Link_To_GitHub.ps1 once, then  git tag v2.0.1  and  git push origin v2.0.1
+    # Publish: .\tools\Link_To_GitHub.ps1 once, then  git tag v2.0.2  and  git push origin v2.0.2
     # GitHub builds Windows and Mac and creates the release (.github/workflows/build.yml)
 
 Requires Windows 10/11 or macOS 11+ and Rust from <https://rustup.rs>. See the

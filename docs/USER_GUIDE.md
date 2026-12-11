@@ -146,7 +146,7 @@ last access.
 
 | Page | Settings |
 |---|---|
-| **Appearance** | Gradient bars and their two colours; when folder names are bold (% of the scanned folder, % of the parent folder, or MB); blue for compressed folders; the drive list; files in the tree; start as administrator. |
+| **Appearance** | Text size (Small to Maximum; bigger text and controls for easier reading); gradient bars and their two colours; when folder names are bold (% of the scanned folder, % of the parent folder, or MB); blue for compressed folders; the drive list; files in the tree; start as administrator. |
 | **Scan** | Follow symbolic links and junctions; statistics on file extensions; owner statistics for every file (slower); folders to skip and files to count (patterns with `*` and `?`, separated by `;`); scan priority; **scanning threads** (automatic, or 1 to 8: more threads scan big drives faster, especially on SSDs; following links always uses one); **count files with several names (hard links) only once** (on by default on a Mac; off by default on Windows because it makes scans slower). |
 | **Age of Files** | Which date to group by (last access, last change, creation) and the age limits in days (default 1, 7, 30, 182, 365, 730). Takes effect with the next scan. |
 | **Explorer menu** | Add or remove *Scan with OM Disk Analyzer* in File Explorer's right-click menu. |

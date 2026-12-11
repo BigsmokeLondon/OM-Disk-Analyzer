@@ -844,6 +844,16 @@ impl App {
                 ui.set_min_height(240.0);
                 match self.options_page {
                     0 => {
+                        ui.horizontal(|ui| {
+                            ui.label("Text size");
+                            egui::ComboBox::from_id_salt("ui_scale").selected_text(settings::ui_scale_label(d.ui_scale)).show_ui(ui, |ui| {
+                                for (v, _) in settings::UI_SCALES {
+                                    ui.selectable_value(&mut d.ui_scale, v, settings::ui_scale_label(v));
+                                }
+                            });
+                            ui.label(RichText::new("Makes text and controls bigger or smaller. Press Apply to see it.").color(MUTED));
+                        });
+                        ui.add_space(6.0);
                         ui.checkbox(&mut d.gradient, "Draw the size bars with a colour gradient");
                         ui.horizontal(|ui| {
                             ui.label("Bar colours from");

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2 — December 2026
+
+**New**
+* **Text size** (Options > Appearance): Small, Normal, Large, Larger, Extra large, Huge or
+  Maximum (85 % to 200 %). It makes the text and controls bigger or smaller together, and is
+  remembered.
+* **New icon colour:** the program icon is now green, so it is easy to tell apart from the other
+  O.M. programs on your desktop.
+
 ## 2.0.1 — November 2026
 
 **New**

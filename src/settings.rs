@@ -63,6 +63,20 @@ pub struct Settings {
     pub start_as_admin: bool,
     /// Ask GitHub for the newest version number when the program starts.
     pub check_updates: bool,
+    /// Size of text and controls, in percent (100 = normal).
+    pub ui_scale: u32,
+}
+
+/// The sizes offered in Options > Appearance: percent and name.
+pub const UI_SCALES: [(u32, &str); 7] =
+    [(85, "Small"), (100, "Normal"), (115, "Large"), (130, "Larger"), (150, "Extra large"), (175, "Huge"), (200, "Maximum")];
+
+/// Name for a size in percent: "Large (115%)"; other values (set with the keyboard) show as "120%".
+pub fn ui_scale_label(p: u32) -> String {
+    match UI_SCALES.iter().find(|(v, _)| *v == p) {
+        Some((v, n)) => format!("{n} ({v}%)"),
+        None => format!("{p}%"),
+    }
 }
 
 impl Default for Settings {
@@ -93,6 +107,7 @@ impl Default for Settings {
             show_files: false, // DefaultShowFiles
             start_as_admin: true,
             check_updates: true,
+            ui_scale: 100,
         }
     }
 }
@@ -206,4 +221,27 @@ pub fn clear_history() {
         return;
     }
     let _ = std::fs::remove_file(history_file());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_size_names() {
+        assert_eq!(ui_scale_label(100), "Normal (100%)");
+        assert_eq!(ui_scale_label(150), "Extra large (150%)");
+        assert_eq!(ui_scale_label(120), "120%");
+        assert!(UI_SCALES.iter().any(|(v, _)| *v == Settings::default().ui_scale));
+        assert!(UI_SCALES.windows(2).all(|w| w[0].0 < w[1].0));
+    }
+
+    #[test]
+    fn an_older_settings_file_gets_normal_text_size() {
+        let s: Settings = serde_json::from_str(r#"{"threads": 2}"#).unwrap();
+        assert_eq!(s.ui_scale, 100);
+        assert_eq!(s.threads, 2);
+        let t: Settings = serde_json::from_str(r#"{"ui_scale": 130}"#).unwrap();
+        assert_eq!(t.ui_scale, 130);
+    }
 }
