@@ -5,6 +5,12 @@ folder with its size and a size bar, biggest first, with charts, a treemap, file
 age of files, the 100 largest files and a history of earlier scans. You can open, export or
 delete what you find.
 
+[![Download the latest version](https://img.shields.io/github/v/release/BigsmokeLondon/OM-Disk-Analyzer?label=Download%20latest&style=for-the-badge&color=f5a623)](https://github.com/BigsmokeLondon/OM-Disk-Analyzer/releases/latest)
+
+**[Download for Windows or Mac](https://github.com/BigsmokeLondon/OM-Disk-Analyzer/releases/latest)** (open the
+**Assets** list at the bottom of that page): Windows Setup or Portable zip, and Mac `.dmg` files for
+Apple Silicon and Intel. All versions are on the [Releases page](https://github.com/BigsmokeLondon/OM-Disk-Analyzer/releases).
+
 ![OM Disk Analyzer](docs/images/main-window.png)
 
 ## Features
@@ -22,7 +28,7 @@ delete what you find.
 * **Setup** (per user, no admin rights) and a **portable** copy for USB sticks
 * No account and no runtime to install; the only internet use is an optional check for a newer version
 
-## Download / finished files (in `dist/`)
+## What is in each download
 | File | Use it for |
 |---|---|
 | `OM Disk Analyzer 2.0.1 Setup.exe` | Installer: Start menu entry (desktop shortcut optional), uninstall from the Start menu or Settings > Apps. Replaces an installed 1.2. |
@@ -34,7 +40,7 @@ delete what you find.
 
 Windows may warn about an unknown publisher until the files are signed: click
 **More info > Run anyway**. On a Mac, right-click the app and choose **Open** the first time.
-Releases are on the repository's **Releases** page, and the program tells you when a newer one is out.
+Downloads are on the repository's [**Releases** page](https://github.com/BigsmokeLondon/OM-Disk-Analyzer/releases/latest), and the program tells you when a newer one is out.
 
 ## Documents
 | Document | For |
